@@ -2,6 +2,15 @@ use std::net::Ipv6Addr;
 
 use crate::{MAX_URL_LENGTH, SitemapError};
 
+const MIN_LOC_LENGTH: usize = 12;
+
+pub(super) fn validate_loc(value: &str) -> Result<(), SitemapError> {
+    if value.chars().take(MIN_LOC_LENGTH).count() < MIN_LOC_LENGTH {
+        return Err(SitemapError::InvalidUrl);
+    }
+    validate(value)
+}
+
 pub(super) fn validate(value: &str) -> Result<(), SitemapError> {
     if value.chars().take(MAX_URL_LENGTH).count() == MAX_URL_LENGTH || !valid_iri(value) {
         return Err(SitemapError::InvalidUrl);

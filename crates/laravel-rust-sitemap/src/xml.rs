@@ -15,7 +15,7 @@ pub(super) fn sitemap(urls: &[SitemapUrl]) -> Result<String, SitemapError> {
 
     for url in urls {
         xml.push("  <url>\n")?;
-        iri::validate(&url.loc)?;
+        iri::validate_loc(&url.loc)?;
         xml.element("loc", &url.loc)?;
         if let Some(lastmod) = &url.lastmod {
             xml.element("lastmod", lastmod.as_str())?;
@@ -55,7 +55,7 @@ pub(super) fn index(entries: &[SitemapIndexEntry]) -> Result<String, SitemapErro
 
     for entry in entries {
         xml.push("  <sitemap>\n")?;
-        iri::validate(&entry.loc)?;
+        iri::validate_loc(&entry.loc)?;
         xml.element("loc", &entry.loc)?;
         if let Some(lastmod) = &entry.lastmod {
             xml.element("lastmod", lastmod.as_str())?;

@@ -56,7 +56,7 @@ pub const MAX_URL_LENGTH: usize = 2_048;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum SitemapError {
-    /// A location or alternate target is malformed or too long.
+    /// A location or alternate target is malformed, shorter than the 12-character `<loc>` minimum, or too long.
     /// ~~~
     /// assert_eq!(laravel_rust_sitemap::SitemapError::InvalidUrl.to_string(), "invalid sitemap URL");
     /// ~~~

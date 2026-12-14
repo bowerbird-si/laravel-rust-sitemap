@@ -195,6 +195,26 @@ fn malformed_locations_fail_in_urls_indexes_and_alternates() {
 
 #[test]
 fn url_length_boundary_counts_unicode_scalars_before_escaping() {
+    for short in ["http://a/", "http://a.co"] {
+        assert_eq!(render_location(short), Err(SitemapError::InvalidUrl), "{short}");
+        assert_eq!(
+            SitemapIndex::new()
+                .add(SitemapIndexEntry::new(short))
+                .render_xml(),
+            Err(SitemapError::InvalidUrl),
+            "{short}"
+        );
+    }
+    let min_loc = "http://a.co/";
+    assert_eq!(min_loc.chars().count(), 12);
+    assert!(render_location(min_loc).is_ok());
+    assert!(
+        SitemapIndex::new()
+            .add(SitemapIndexEntry::new(min_loc))
+            .render_xml()
+            .is_ok()
+    );
+
     for part in ["a", "é", "&"] {
         let mut location = format!("{HOME}{}", part.repeat(MAX_URL_LENGTH - HOME.len() - 1));
         assert_eq!(location.chars().count(), 2047);
