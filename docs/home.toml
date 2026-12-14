@@ -1,6 +1,6 @@
 tagline = "XML Sitemap and Sitemap Index (Sitemaps 0.9) builder for Laravel for Rust."
 lead = "Build validated Sitemaps 0.9 `<urlset>` and `<sitemapindex>` XML documents with W3C Datetime `<lastmod>`, BCP 47 `hreflang` alternates, protocol limit enforcement, and Laravel HTTP responses."
-install = "cargo add laravel-rust-sitemap --git https://github.com/bowerbird-si/laravel-rust-sitemap"
+install = "cargo add laravel-rust-sitemap"
 
 [[feature]]
 title = "Sitemaps 0.9 urlset and index"

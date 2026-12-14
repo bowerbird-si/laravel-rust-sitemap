@@ -7,7 +7,7 @@ Install the crate, build a validated Sitemaps 0.9 `<urlset>` or `<sitemapindex>`
 Use Rust 1.99 or later with Laravel for Rust 0.3.
 
 ```shellscript
-cargo add laravel-rust-sitemap --git https://github.com/bowerbird-si/laravel-rust-sitemap
+cargo add laravel-rust-sitemap
 ```
 
 The default `laravel` feature adds HTTP response helpers. Disable default features with `--no-default-features` to render XML sitemaps without the framework.

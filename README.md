@@ -1,7 +1,7 @@
 # laravel-rust-sitemap
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-sitemap/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-sitemap/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-rust-sitemap/blob/main/docs/index.md) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-sitemap/blob/main/crates/laravel-rust-sitemap/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-sitemap/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-sitemap/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-sitemap?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-sitemap) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-sitemap?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-sitemap) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-sitemap/blob/main/crates/laravel-rust-sitemap/src/lib.rs)
 <!-- /kit:badges -->
 
 XML Sitemap and Sitemap Index (Sitemaps 0.9) builder and HTTP responses for Laravel for Rust. Build validated `<urlset>` and `<sitemapindex>` XML documents with W3C Datetime `<lastmod>`, `hreflang` alternates, and protocol limit checks.
@@ -9,7 +9,7 @@ XML Sitemap and Sitemap Index (Sitemaps 0.9) builder and HTTP responses for Lara
 ## Quick start
 
 ```shellscript
-cargo add laravel-rust-sitemap --git https://github.com/bowerbird-si/laravel-rust-sitemap
+cargo add laravel-rust-sitemap
 ```
 
 ```rust

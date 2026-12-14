@@ -46,7 +46,7 @@ fn build_index(shard_count: usize, updated_at: &str) -> Result<String, SitemapEr
 Disable default features for static-site generators or CLI jobs that write `sitemap.xml` directly to disk:
 
 ```shellscript
-cargo add laravel-rust-sitemap --no-default-features --git https://github.com/bowerbird-si/laravel-rust-sitemap
+cargo add laravel-rust-sitemap --no-default-features
 ```
 
 Call `sitemap.render_xml()?` or `index.render_xml()?` to obtain the UTF-8 XML string.
