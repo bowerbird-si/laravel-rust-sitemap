@@ -1,12 +1,30 @@
 # Getting started
 
-This page shows how to add laravel-rust-sitemap to a project and where to go from there.
+Install the crate, build a validated Sitemaps 0.9 `<urlset>` or `<sitemapindex>`, and serve XML responses from Laravel for Rust routes.
 
-Add the crate:
+## Install
 
-```toml
-[dependencies]
-laravel-rust-sitemap = { git = "https://github.com/bowerbird-si/laravel-rust-sitemap" }
+Use Rust 1.99 or later with Laravel for Rust 0.3.
+
+```shellscript
+cargo add laravel-rust-sitemap --git https://github.com/bowerbird-si/laravel-rust-sitemap
 ```
 
-Then follow the quick start in the [README](https://github.com/bowerbird-si/laravel-rust-sitemap#quick-start).
+The default `laravel` feature adds HTTP response helpers. Disable default features with `--no-default-features` to render XML sitemaps without the framework.
+
+## Build a sitemap and sitemap index
+
+The [quick-start example](../crates/laravel-rust-sitemap/examples/quickstart.rs) creates a `Sitemap` with `LastMod`, `ChangeFreq`, `priority`, and `AlternateLink`, builds a `SitemapIndex`, and prints both XML documents.
+
+| Sitemaps 0.9 limit | Constant | Rule |
+| --- | --- | --- |
+| Maximum entries per document | `MAX_ENTRIES` (`50_000`) | Inclusive |
+| Maximum uncompressed XML size | `MAX_BYTES` (`52_428_800`) | Inclusive (50 MiB) |
+| Maximum URL length | `MAX_URL_LENGTH` (`2_048`) | Exclusive (up to 2,047 Unicode scalar values before escaping) |
+| Default Laravel `Cache-Control` | — | `public, max-age=300` |
+
+## Serve sitemaps in Laravel
+
+See the [Laravel route example](../crates/laravel-rust-sitemap/examples/laravel.rs) for mounting `/sitemap.xml` and `/sitemap-posts.xml`. Call `to_response()` or `to_response_with_cache_control(...)` on `Sitemap` or `SitemapIndex` to return `200 OK`, `Content-Type: application/xml; charset=utf-8`, `X-Content-Type-Options: nosniff`, and `Cache-Control`.
+
+Read the [cookbook](cookbook.md) for localized `hreflang` alternates, sharding across multiple sitemaps, and framework-free usage.
