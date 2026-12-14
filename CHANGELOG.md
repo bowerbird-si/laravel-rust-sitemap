@@ -11,5 +11,5 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 ### Added
 
 - Sitemaps 0.9 `<urlset>` and `<sitemapindex>` builders (`Sitemap`, `SitemapUrl`, `SitemapIndex`, `SitemapIndexEntry`, `ChangeFreq`, `LastMod`, `AlternateLink`, `SitemapError`).
-- Strict Sitemaps 0.9 protocol validation for `http(s)` URLs (`< 2_048` Unicode scalar values), W3C Datetime `<lastmod>` (`0001..=9999`), finite `0.0..=1.0` priority, RFC 5646 BCP 47 + `x-default` `hreflang`, `50_000` entry cap, and `50 MiB` uncompressed XML byte cap.
+- Strict Sitemaps 0.9 schema and protocol validation for non-empty documents, `http(s)` URLs (`< 2_048` Unicode scalar values), XSD-compatible `<lastmod>` (`0001..=9999`), finite `0.0..=1.0` priority, RFC 5646 syntax + `x-default` `hreflang`, `50_000` entry cap, and `50 MiB` uncompressed XML byte cap.
 - Laravel for Rust 0.3 XML HTTP response helpers (`to_response`, `to_response_with_cache_control`) behind the default `laravel` feature, plus framework-free mode, conformance tests, compiled examples, and docs.

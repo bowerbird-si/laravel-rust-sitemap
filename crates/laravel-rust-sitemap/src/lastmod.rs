@@ -98,22 +98,23 @@ impl LastMod {
         )
     }
 
-    /// Parse and preserve a W3C Datetime value.
+    /// Parse and preserve a Sitemaps 0.9 XSD-compatible W3C Datetime value.
     ///
-    /// Supports a year, year and month, a complete date, or a complete date
-    /// followed by T, hours and minutes, optional seconds, and a required
-    /// timezone. Fractional seconds require a decimal point and at least one
-    /// digit after the seconds. Timezones use Z or a signed hh:mm offset.
+    /// Supports complete calendar dates (`YYYY-MM-DD`, with optional `Z` or signed
+    /// `hh:mm` timezone offset within `±14:00`) and complete date-times with seconds
+    /// (`YYYY-MM-DDThh:mm:ss`, optional `.fraction`, and required `Z` or `±hh:mm`
+    /// timezone offset within `±14:00`), matching the `xsd:date` and `xsd:dateTime`
+    /// union in the Sitemaps 0.9 schemas.
     ///
     /// ~~~
     /// use laravel_rust_sitemap::LastMod;
-    /// assert_eq!(LastMod::parse("2026-12-14T09:30-05:00")?.as_str(), "2026-12-14T09:30-05:00");
+    /// assert_eq!(LastMod::parse("2026-12-14T09:30:00-05:00")?.as_str(), "2026-12-14T09:30:00-05:00");
     /// # Ok::<(), laravel_rust_sitemap::SitemapError>(())
     /// ~~~
     pub fn parse(value: &str) -> Result<Self, SitemapError> {
         let valid = match value.split_once('T') {
-            Some((date, time)) => date.len() == 10 && parse_date(date).is_some() && valid_time(time),
-            None => parse_date(value).is_some(),
+            Some((date, time)) => parse_complete_date(date).is_some() && valid_time(time),
+            None => valid_date_with_optional_tz(value),
         };
         if !valid {
             return Err(SitemapError::InvalidLastMod);
@@ -125,7 +126,7 @@ impl LastMod {
     ///
     /// ~~~
     /// use laravel_rust_sitemap::LastMod;
-    /// assert_eq!(LastMod::parse("2026")?.as_str(), "2026");
+    /// assert_eq!(LastMod::parse("2026-12-14")?.as_str(), "2026-12-14");
     /// # Ok::<(), laravel_rust_sitemap::SitemapError>(())
     /// ~~~
     pub fn as_str(&self) -> &str {
@@ -151,12 +152,29 @@ fn valid_date(year: i32, month: u8, day: u8) -> bool {
     (1..=9999).contains(&year) && (1..=days_in_month(year, month)).contains(&day)
 }
 
-fn parse_date(date: &str) -> Option<()> {
+fn parse_complete_date(date: &str) -> Option<()> {
+    if date.len() != 10 {
+        return None;
+    }
     let mut parts = date.split('-');
     let year = i32::from(number(parts.next()?, 4)?);
-    let month = parts.next().map_or(Some(1), |part| number(part, 2))? as u8;
-    let day = parts.next().map_or(Some(1), |part| number(part, 2))? as u8;
+    let month = number(parts.next()?, 2)? as u8;
+    let day = number(parts.next()?, 2)? as u8;
     (parts.next().is_none() && valid_date(year, month, day)).then_some(())
+}
+
+fn valid_date_with_optional_tz(value: &str) -> bool {
+    let Some(date) = value.get(..10) else {
+        return false;
+    };
+    if parse_complete_date(date).is_none() {
+        return false;
+    }
+    let tz = &value[10..];
+    if tz.is_empty() {
+        return true;
+    }
+    valid_timezone(tz)
 }
 
 fn number(value: &str, width: usize) -> Option<u16> {
@@ -168,16 +186,16 @@ fn number(value: &str, width: usize) -> Option<u16> {
 }
 
 fn valid_time(time: &str) -> bool {
-    let clock = if let Some(clock) = time.strip_suffix('Z') {
-        clock
-    } else if let Some((clock, offset)) = time.split_once(['+', '-']) {
-        if !valid_hour_minute(offset) {
-            return false;
-        }
-        clock
+    let (clock, tz) = if let Some(clock) = time.strip_suffix('Z') {
+        (clock, "Z")
+    } else if let Some(pos) = time.rfind(['+', '-']) {
+        (&time[..pos], &time[pos..])
     } else {
         return false;
     };
+    if !valid_timezone(tz) {
+        return false;
+    }
 
     let Some(hour_minute) = clock.get(..5) else {
         return false;
@@ -185,11 +203,7 @@ fn valid_time(time: &str) -> bool {
     if !valid_hour_minute(hour_minute) {
         return false;
     }
-    let rest = &clock[5..];
-    if rest.is_empty() {
-        return true;
-    }
-    let Some(seconds) = rest.strip_prefix(':') else {
+    let Some(seconds) = clock[5..].strip_prefix(':') else {
         return false;
     };
     let (whole, fraction) = match seconds.split_once('.') {
@@ -199,6 +213,24 @@ fn valid_time(time: &str) -> bool {
     number(whole, 2).is_some_and(|second| second <= 59)
         && fraction
             .is_none_or(|digits| !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit()))
+}
+
+fn valid_timezone(tz: &str) -> bool {
+    if tz == "Z" {
+        return true;
+    }
+    let Some(offset) = tz.strip_prefix('+').or_else(|| tz.strip_prefix('-')) else {
+        return false;
+    };
+    offset.split_once(':').is_some_and(|(hour, minute)| {
+        let Some(h) = number(hour, 2) else {
+            return false;
+        };
+        let Some(m) = number(minute, 2) else {
+            return false;
+        };
+        (h < 14 && m <= 59) || (h == 14 && m == 0)
+    })
 }
 
 fn valid_hour_minute(value: &str) -> bool {

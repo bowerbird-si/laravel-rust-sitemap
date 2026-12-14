@@ -7,13 +7,13 @@ This original package builds and validates Sitemaps 0.9 `<urlset>` and `<sitemap
 - `Sitemap` builds a `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` document from `SitemapUrl` entries (`loc`, optional `LastMod`, `ChangeFreq`, `priority`, and `AlternateLink` hreflang alternates).
 - `SitemapIndex` builds a `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` document from `SitemapIndexEntry` items (`loc`, optional `LastMod`).
 - `xmlns:xhtml="http://www.w3.org/1999/xhtml"` is added to `<urlset>` only when at least one URL includes an `AlternateLink`.
-- `LastMod` validates W3C Datetime values across Gregorian years `0001..=9999` (`from_ymd`, `from_ymd_hms_utc`, `from_unix_secs`, `parse`) and preserves parsed precision and timezone offsets.
-- Rendering (`render_xml`) enforces Sitemaps 0.9 limits and syntax:
-  - At most `MAX_ENTRIES` (`50_000`, inclusive) entries per document.
+- `LastMod` validates Sitemaps 0.9 XSD-compatible W3C Datetime values (`YYYY-MM-DD` with optional `Z`/`±hh:mm` and `YYYY-MM-DDThh:mm:ss[.fraction](Z|±hh:mm)` with `|offset| <= 14:00`) across Gregorian years `0001..=9999`.
+- Rendering (`render_xml`) enforces Sitemaps 0.9 schema and protocol constraints:
+  - At least 1 entry (`SitemapError::EmptyDocument` on empty builders) and at most `MAX_ENTRIES` (`50_000`, inclusive) entries per document.
   - At most `MAX_BYTES` (`52_428_800`, inclusive) uncompressed UTF-8 XML bytes.
-  - Strictly fewer than `MAX_URL_LENGTH` (`2_048`, exclusive — at most 2,047 Unicode scalar values before XML escaping) for every `http://` or `https://` URL.
+  - Strictly fewer than `MAX_URL_LENGTH` (`2_048`, exclusive — at most 2,047 Unicode scalar values before XML escaping) for every `http://` or `https://` URL. Callers enforce same-host and serving-directory scope for `<loc>` entries.
   - Finite `priority` within `0.0..=1.0`, rendered with one decimal place.
-  - RFC 5646 BCP 47 language tags (including grandfathered tags) or `"x-default"` for `AlternateLink` `hreflang`.
+  - RFC 5646 syntax validation (including grandfathered tags, duplicate variant/singleton checks, and `"x-default"`) for `AlternateLink` `hreflang`.
   - XML entity escaping and illegal XML 1.0 character handling.
 
 ## Laravel integration

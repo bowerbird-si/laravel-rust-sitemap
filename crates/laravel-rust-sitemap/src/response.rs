@@ -21,8 +21,10 @@ impl Sitemap {
     /// Render an XML response with a custom nonblank Cache-Control header value.
     ///
     /// ~~~
-    /// use laravel_rust_sitemap::Sitemap;
-    /// let response = Sitemap::new().to_response_with_cache_control("no-store")?;
+    /// use laravel_rust_sitemap::{Sitemap, SitemapUrl};
+    /// let response = Sitemap::new()
+    ///     .add(SitemapUrl::new("https://example.com/"))
+    ///     .to_response_with_cache_control("no-store")?;
     /// assert_eq!(response.headers()["cache-control"], "no-store");
     /// # Ok::<(), laravel_rust_sitemap::SitemapError>(())
     /// ~~~
@@ -48,8 +50,10 @@ impl SitemapIndex {
     /// Render an XML response with a custom nonblank Cache-Control header value.
     ///
     /// ~~~
-    /// use laravel_rust_sitemap::SitemapIndex;
-    /// let response = SitemapIndex::new().to_response_with_cache_control("private, max-age=60")?;
+    /// use laravel_rust_sitemap::{SitemapIndex, SitemapIndexEntry};
+    /// let response = SitemapIndex::new()
+    ///     .add(SitemapIndexEntry::new("https://example.com/sitemap-posts.xml"))
+    ///     .to_response_with_cache_control("private, max-age=60")?;
     /// assert_eq!(response.headers()["cache-control"], "private, max-age=60");
     /// # Ok::<(), laravel_rust_sitemap::SitemapError>(())
     /// ~~~

@@ -86,6 +86,13 @@ pub enum SitemapError {
     /// ~~~
     #[error("sitemap priority must be finite and between 0.0 and 1.0")]
     InvalidPriority,
+    /// The sitemap or index contains no entries, which the Sitemaps 0.9 XML schemas reject.
+    /// ~~~
+    /// use laravel_rust_sitemap::{Sitemap, SitemapError};
+    /// assert_eq!(Sitemap::new().render_xml(), Err(SitemapError::EmptyDocument));
+    /// ~~~
+    #[error("sitemap must contain at least one entry")]
+    EmptyDocument,
     /// The sitemap or index exceeds [MAX_ENTRIES].
     /// ~~~
     /// use laravel_rust_sitemap::{MAX_ENTRIES, Sitemap, SitemapError, SitemapUrl};
@@ -244,7 +251,7 @@ impl SitemapUrl {
     ///
     /// ~~~
     /// use laravel_rust_sitemap::{LastMod, SitemapUrl};
-    /// let page = SitemapUrl::new("https://example.com/").with_lastmod(LastMod::parse("2026-12")?);
+    /// let page = SitemapUrl::new("https://example.com/").with_lastmod(LastMod::parse("2026-12-14")?);
     /// # Ok::<(), laravel_rust_sitemap::SitemapError>(())
     /// ~~~
     #[must_use]

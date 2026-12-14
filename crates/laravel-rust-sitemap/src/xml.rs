@@ -71,6 +71,9 @@ struct Xml(String);
 
 impl Xml {
     fn new(entries: usize) -> Result<Self, SitemapError> {
+        if entries == 0 {
+            return Err(SitemapError::EmptyDocument);
+        }
         if entries > MAX_ENTRIES {
             return Err(SitemapError::TooManyEntries);
         }

@@ -14,7 +14,9 @@ The default `laravel` feature adds HTTP response helpers. Disable default featur
 
 ## Build a sitemap and sitemap index
 
-The [quick-start example](../crates/laravel-rust-sitemap/examples/quickstart.rs) creates a `Sitemap` with `LastMod`, `ChangeFreq`, `priority`, and `AlternateLink`, builds a `SitemapIndex`, and prints both XML documents.
+The [quick-start example](../crates/laravel-rust-sitemap/examples/quickstart.rs) creates a `Sitemap` with `LastMod`, `ChangeFreq`, `priority`, and `AlternateLink`, builds a `SitemapIndex`, and prints both XML documents. Both documents require at least one entry to satisfy the Sitemaps 0.9 schemas.
+
+Per the [Sitemaps 0.9 protocol](https://www.sitemaps.org/protocol.html), all `<loc>` URLs in a sitemap must share the host and scheme where the sitemap is served (and stay within the directory path of the sitemap file), and a sitemap index must list sitemaps on the same host. `render_xml` validates URL syntax and length; callers enforce host and path-scope rules for their serving location.
 
 | Sitemaps 0.9 limit | Constant | Rule |
 | --- | --- | --- |

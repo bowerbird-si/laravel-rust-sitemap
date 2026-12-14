@@ -67,23 +67,21 @@ fn sitemap_xml_has_ordered_namespaced_entries_and_escaped_values() -> Result<(),
 }
 
 #[test]
-fn sitemap_without_alternates_and_empty_documents_omit_xhtml() -> Result<(), Box<dyn std::error::Error>> {
-    for (xml, root_name, children) in [
-        (Sitemap::default().render_xml()?, "urlset", 0),
-        (
-            Sitemap::new().add(SitemapUrl::new(HOME)).render_xml()?,
-            "urlset",
-            1,
-        ),
-        (SitemapIndex::default().render_xml()?, "sitemapindex", 0),
-    ] {
-        let document = Document::parse(&xml)?;
-        let root = document.root_element();
-        assert!(root.has_tag_name((SITEMAP_NS, root_name)));
-        assert_eq!(root.lookup_namespace_uri(Some("xhtml")), None);
-        assert_eq!(root.children().filter(Node::is_element).count(), children);
-        assert!(!xml.contains("xmlns:xhtml"));
-    }
+fn empty_documents_are_rejected_and_sitemap_without_alternates_omits_xhtml()
+-> Result<(), Box<dyn std::error::Error>> {
+    assert_eq!(Sitemap::default().render_xml(), Err(SitemapError::EmptyDocument));
+    assert_eq!(
+        SitemapIndex::default().render_xml(),
+        Err(SitemapError::EmptyDocument)
+    );
+
+    let xml = Sitemap::new().add(SitemapUrl::new(HOME)).render_xml()?;
+    let document = Document::parse(&xml)?;
+    let root = document.root_element();
+    assert!(root.has_tag_name((SITEMAP_NS, "urlset")));
+    assert_eq!(root.lookup_namespace_uri(Some("xhtml")), None);
+    assert_eq!(root.children().filter(Node::is_element).count(), 1);
+    assert!(!xml.contains("xmlns:xhtml"));
     Ok(())
 }
 
@@ -208,18 +206,36 @@ fn url_length_boundary_counts_unicode_scalars_before_escaping() {
 }
 
 #[test]
-fn lastmod_accepts_w3c_datetime_precision_levels() -> Result<(), SitemapError> {
+fn lastmod_accepts_sitemap_xsd_datetime_forms() -> Result<(), SitemapError> {
     for date in [
-        "0001",
-        "2024-02",
+        "0001-01-01",
         "2000-02-29",
-        "2024-02-29T00:00Z",
-        "2024-02-29T23:59+23:59",
-        "2024-02-29T23:59:59-23:59",
+        "2024-02-29Z",
+        "2024-02-29+14:00",
+        "2024-02-29-14:00",
+        "2024-02-29T00:00:00Z",
+        "2024-02-29T23:59:59+14:00",
+        "2024-02-29T23:59:59-14:00",
         "2024-02-29T23:59:59.0000123Z",
         "9999-12-31T23:59:59.9+00:00",
     ] {
         assert_eq!(LastMod::parse(date)?.as_str(), date);
+    }
+    for non_xsd in [
+        "0001",
+        "2026",
+        "2024-02",
+        "2024-02-29T00:00Z",
+        "2024-02-29T09:30-05:00",
+        "2024-02-29T23:59:59+23:59",
+        "2024-02-29T23:59:59-14:01",
+        "2024-02-29+14:01",
+    ] {
+        assert_eq!(
+            LastMod::parse(non_xsd),
+            Err(SitemapError::InvalidLastMod),
+            "accepted non-XSD date {non_xsd}"
+        );
     }
     Ok(())
 }
@@ -384,16 +400,29 @@ fn both_documents_enforce_the_exact_uncompressed_byte_limit() -> Result<(), Site
     let mut index = SitemapIndex::new();
     let escaped_url = format!("{HOME}{}", "&".repeat(MAX_URL_LENGTH - HOME.len() - 1));
 
-    // Measure the document envelope and one entry, then fill the remaining
-    // serialized bytes with locations that have controlled escaping expansion.
-    let sitemap_envelope = sitemap.render_xml()?.len();
-    let index_envelope = index.render_xml()?.len();
-    let sitemap_entry = render_location(&escaped_url)?.len() - sitemap_envelope;
-    let index_entry = SitemapIndex::new()
+    // Measure the document envelope and one entry from 1- and 2-entry documents, then fill
+    // the remaining serialized bytes with locations that have controlled escaping expansion.
+    let one_sitemap = render_location(&escaped_url)?.len();
+    let two_sitemap = Sitemap::new()
+        .add(SitemapUrl::new(escaped_url.clone()))
+        .add(SitemapUrl::new(escaped_url.clone()))
+        .render_xml()?
+        .len();
+    let sitemap_entry = two_sitemap - one_sitemap;
+    let sitemap_envelope = one_sitemap - sitemap_entry;
+
+    let one_index = SitemapIndex::new()
         .add(SitemapIndexEntry::new(escaped_url.clone()))
         .render_xml()?
-        .len()
-        - index_envelope;
+        .len();
+    let two_index = SitemapIndex::new()
+        .add(SitemapIndexEntry::new(escaped_url.clone()))
+        .add(SitemapIndexEntry::new(escaped_url.clone()))
+        .render_xml()?
+        .len();
+    let index_entry = two_index - one_index;
+    let index_envelope = one_index - index_entry;
+
     let sitemap_tail = render_location(HOME)?.len() - sitemap_envelope;
     let index_tail = SitemapIndex::new()
         .add(SitemapIndexEntry::new(HOME))

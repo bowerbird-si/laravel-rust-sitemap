@@ -83,15 +83,27 @@ async fn laravel_router_serves_both_documents_with_xml_headers() -> Result<(), B
 #[test]
 fn response_methods_share_the_default_and_allow_custom_caching() -> Result<(), SitemapError> {
     assert_eq!(
-        Sitemap::new().to_response()?.headers()["cache-control"],
+        Sitemap::new()
+            .add(SitemapUrl::new(PAGE_LOCATION))
+            .to_response()?
+            .headers()["cache-control"],
         "public, max-age=300"
     );
     assert_eq!(
         SitemapIndex::new()
+            .add(SitemapIndexEntry::new(POSTS_LOCATION))
             .to_response_with_cache_control("no-store")?
             .headers()["cache-control"],
         "no-store"
     );
+    assert!(matches!(
+        Sitemap::new().to_response(),
+        Err(SitemapError::EmptyDocument)
+    ));
+    assert!(matches!(
+        SitemapIndex::new().to_response(),
+        Err(SitemapError::EmptyDocument)
+    ));
     Ok(())
 }
 

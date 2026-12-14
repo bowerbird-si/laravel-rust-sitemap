@@ -4,7 +4,7 @@ Add localized `xhtml:link` alternates, split large URL sets across a `SitemapInd
 
 ## Add localized `hreflang` alternates
 
-Attach `AlternateLink` entries to any `SitemapUrl`. The renderer adds `xmlns:xhtml="http://www.w3.org/1999/xhtml"` automatically only when at least one alternate is present, and validates every `hreflang` against RFC 5646 BCP 47 (plus `"x-default"`).
+Attach `AlternateLink` entries to any `SitemapUrl`. The renderer adds `xmlns:xhtml="http://www.w3.org/1999/xhtml"` automatically only when at least one alternate is present, and checks every `hreflang` against RFC 5646 syntax (including grandfathered tags, duplicate variant/singleton checks, and `"x-default"`).
 
 ```rust
 use laravel_rust_sitemap::{AlternateLink, Sitemap, SitemapError, SitemapUrl};

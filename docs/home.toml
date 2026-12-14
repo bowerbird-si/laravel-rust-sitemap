@@ -1,5 +1,5 @@
 tagline = "XML Sitemap and Sitemap Index (Sitemaps 0.9) builder for Laravel for Rust."
-lead = "Build validated Sitemaps 0.9 `<urlset>` and `<sitemapindex>` XML documents with W3C Datetime `<lastmod>`, BCP 47 `hreflang` alternates, protocol limit enforcement, and Laravel HTTP responses."
+lead = "Build Sitemaps 0.9 schema-compatible `<urlset>` and `<sitemapindex>` XML documents with XSD-valid `<lastmod>`, RFC 5646 `hreflang` alternates, protocol limit enforcement, and Laravel HTTP responses."
 install = "cargo add laravel-rust-sitemap"
 
 [[feature]]
@@ -12,7 +12,7 @@ text = "Enforces Sitemaps 0.9 limits (`50_000` entries, `50 MiB` uncompressed XM
 
 [[feature]]
 title = "Localized hreflang alternates"
-text = "Attach `AlternateLink` entries validated against RFC 5646 BCP 47 and `x-default`, adding `xmlns:xhtml` only when alternates are present."
+text = "Attach `AlternateLink` entries checked against RFC 5646 syntax (including grandfathered tags and `x-default`), adding `xmlns:xhtml` only when alternates are present."
 
 [[feature]]
 title = "Laravel XML responses"
