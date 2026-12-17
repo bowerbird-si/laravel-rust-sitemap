@@ -48,7 +48,7 @@ Read [Getting started](https://github.com/bowerbird-si/laravel-rust-sitemap/blob
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-sitemap` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-sitemap` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
@@ -56,6 +56,9 @@ Read [Getting started](https://github.com/bowerbird-si/laravel-rust-sitemap/blob
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-go-sitemap`](https://github.com/bowerbird-si/laravel-go-sitemap): the Go version of this package.
 <!-- /kit:related -->
 
 ## Contributing
