@@ -4,7 +4,7 @@ Install the crate, build a validated Sitemaps 0.9 `<urlset>` or `<sitemapindex>`
 
 ## Install
 
-Use Rust 1.99 or later with Laravel for Rust 0.4.
+Use Rust 1.99 or later with Laravel for Rust 0.5.
 
 ```shellscript
 cargo add laravel-rust-sitemap

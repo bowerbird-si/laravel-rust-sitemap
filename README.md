@@ -1,7 +1,7 @@
 # laravel-rust-sitemap
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-sitemap/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-sitemap/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-sitemap?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-sitemap) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-sitemap?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-sitemap) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-sitemap/blob/main/crates/laravel-rust-sitemap/src/lib.rs)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-sitemap/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-sitemap/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-sitemap?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-sitemap) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-sitemap?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-sitemap) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat&logo=rust)](https://github.com/bowerbird-si/laravel-rust-sitemap/blob/main/crates/laravel-rust-sitemap/src/lib.rs) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 XML Sitemap and Sitemap Index (Sitemaps 0.9) builder and HTTP responses for Laravel for Rust. Build Sitemaps 0.9 `<urlset>` and `<sitemapindex>` XML documents with XSD-compatible `<lastmod>`, `hreflang` alternates (`xmlns:xhtml`, which requires the XHTML namespace declaration alongside the base Sitemaps 0.9 XSD), and protocol limit checks. Callers are responsible for ensuring `<loc>` URLs belong to the sitemap's serving host and path scope as required by the Sitemaps 0.9 protocol.
@@ -48,7 +48,7 @@ Read [Getting started](https://github.com/bowerbird-si/laravel-rust-sitemap/blob
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-sitemap` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-sitemap` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
